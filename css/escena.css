@@ -65,6 +65,8 @@ body input[type="range"].desde-cero, body:not(.theme-contrast):not(.theme-marca)
 }
 #mandos-reaccion .tres-sl { display: grid; grid-template-columns: 230fr 230fr 312fr; gap: 0 calc(var(--u) * 30); }
 #mandos-reaccion .fila-empujon { display: flex; align-items: center; gap: calc(var(--u) * 26); margin-top: calc(var(--u) * 10); }
+/* En escritorio la fila del empujón no cabe con los topes de los deslizadores: se ocultan (el valor sigue arriba a la derecha) */
+@media (min-width: 761px) { #mandos-reaccion .slider-bounds { display: none; } #mandos-reaccion .fila-empujon { margin-top: calc(var(--u) * 14); } }
 .valor-a { color: #ffa84d !important; }
 .valor-b { color: #6cb8ff !important; }
 body.theme-light .valor-a, body.theme-marca .valor-a { color: #c25e00 !important; }
@@ -101,6 +103,12 @@ body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-panel { top: 50px;
 
 @media (max-width: 1240px) and (min-width: 761px) {
     body .barra-sus .sus-info { flex: 1 1 140px; }
+    /* Pantallas medianas: la letra mínima no encoge y los mandos se aprietan para no salirse de la tarjeta */
+    .mandos-fuerzas input[type="range"] { margin-top: calc(var(--u) * 4); }
+    .mandos-fuerzas .slider-bounds { margin-top: calc(var(--u) * 2); }
+    .fila-soltar { margin-top: calc(var(--u) * 4); }
+    .bloque-sw { gap: calc(var(--u) * 6); padding-top: 0; }
+    #mandos-reaccion .fila-empujon { margin-top: calc(var(--u) * 8); }
 }
 
 /* ── Móvil ── */
