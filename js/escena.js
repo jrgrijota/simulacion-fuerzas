@@ -320,7 +320,8 @@ function dclReaccion(focoX) {
         const xa = cx - 46, xb = cx + 46;
         if (S.pn) {
             [[xa, PA], ...(valla ? [] : [[xb, PB]])].forEach(([x, P]) => { flechaG(x, cy, x, cy + P * KF, CO.P, 5, 14); flechaG(x, cy, x, cy - P * KF, CO.N, 5, 14); });
-            T(cx, cy + 126, i18n.t('peso = normal:') + ' A ' + f1(PA, 0) + ' N' + (valla ? '' : ' · B ' + f1(PB, 0) + ' N'), { fs: 15, w: 600, a: 'middle', c: '#cfe3f3', sys: true });
+            T(cx, cy + 112, i18n.t('peso = normal:'), { fs: 15, w: 600, a: 'middle', c: '#cfe3f3', sys: true });
+            T(cx, cy + 128, 'A ' + f1(PA, 0) + ' N' + (valla ? '' : ' · B ' + f1(PB, 0) + ' N'), { fs: 15, w: 600, a: 'middle', c: '#cfe3f3', sys: true });
         }
         const cB = valla ? '#f1c84b' : CO.B;
         if (e.FA) { flechaG(xa, cy, xa + e.FA * KF, cy, cB); flechaG(xb, cy, xb - e.FA * KF, cy, CO.A); }
