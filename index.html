@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuerzas y leyes de Newton — Simulación interactiva</title>
+    <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+    <meta name="description" content="Empuja una caja sobre hielo, madera, cemento o un suelo sin rozamiento y mira las fuerzas en un diagrama, la velocidad y las gráficas. Dos patinadores se empujan: acción y reacción, iguales y opuestas.">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/fuerzas/">
+    <script>(function(){var d={"en":"en/simulations/","ca":"ca/simulacions/","eu":"eu/simulazioak/","gl":"gl/simulacions/"}[new URLSearchParams(location.search).get('lang')];if(d)document.getElementById('canonical').href='https://simulaciencia.es/'+d+'fuerzas/';})();</script>
+    <script src="js/i18n-en.js"></script>
+    <script src="js/i18n-ca.js"></script>
+    <script src="js/i18n-eu.js"></script>
+    <script src="js/i18n-gl.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/vendor/p5.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estilo-juego.css">
+    <link rel="stylesheet" href="css/escena-comun.css">
+    <link rel="stylesheet" href="css/escena.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="js/estadisticas.js" data-sim="sim-fuerzas"></script>
+    <!-- Sello simulaciencia.es: en escritorio, js/escena.js lo gira en vertical a la derecha de la escena; en móvil queda abajo -->
+    <script src="js/sello.js" data-contenedor="main.simulation-panel" data-esquina="br" data-margen-derecho="14"></script>
+</head>
+<body class="modo-empujar">
+    <!-- Tema guardado, antes de pintar: Pizarra (oscuro) por defecto; ?tema=simulaciencia|claro|oscuro|contraste manda -->
+    <script>(function(){var t=null;try{t=localStorage.getItem('sim-fuerzas-tema');}catch(e){}var q={simulaciencia:'marca',marca:'marca',claro:'light',contraste:'contrast',oscuro:'dark'}[new URLSearchParams(location.search).get('tema')];if(q)t=q;var c=document.body.classList;if(t==='marca')c.add('theme-light','theme-marca');else if(t==='light'||t==='contrast')c.add('theme-'+t);})();</script>
+
+    <!-- ── CABECERA COMÚN ─────────────────────────────────────── -->
+    <header class="barra-sup">
+        <div class="marca-sim">
+            <svg class="header-icon-svg" width="42" height="42" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="1.2" y="1.2" width="37.6" height="37.6" rx="11" fill="#1f5d8c" stroke="#071a2b" stroke-width="2.4"/>
+                <rect x="16" y="18" width="17" height="14" rx="2" fill="#e2a65e" stroke="#071a2b" stroke-width="1.8"/>
+                <path d="M19 30L30 20" stroke="#b9783a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M5 33H36" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M5 25H13" stroke="#ff8fd0" stroke-width="3" stroke-linecap="round"/>
+                <path d="M11 21l4 4l-4 4" fill="none" stroke="#ff8fd0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>Fuerzas y leyes de Newton</h1>
+        </div>
+        <div class="carril modos" role="tablist" aria-label="Modo">
+            <button type="button" class="carril-btn" id="modo-empujar" data-modo="empujar" role="tab" aria-selected="true"><span class="solo-ancho">Empujar y frenar</span><span class="solo-movil">Empujar</span></button>
+            <button type="button" class="carril-btn" id="modo-reaccion" data-modo="reaccion" role="tab" aria-selected="false"><span class="solo-ancho">Acción y reacción</span><span class="solo-movil">Acción y reacción</span></button>
+        </div>
+        <div class="botones-sup">
+            <button id="btn-enlace" type="button" class="boton-suelto boton-redondo" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora" aria-label="Enlace para clase"><span aria-hidden="true">🔗</span></button>
+            <button id="btn-ayuda" type="button" class="boton-suelto boton-redondo" aria-expanded="false" aria-controls="panel-ayuda" title="Cómo leer la escena" aria-label="Cómo leer la escena">?</button>
+            <button id="btn-retos" type="button" class="boton-suelto boton-retos" aria-expanded="false" aria-controls="panel-retos"><span aria-hidden="true">★</span> <span class="btn-retos-txt">Retos</span></button>
+            <button id="theme-btn" class="theme-btn" title="Ajustes" aria-label="Ajustes" aria-expanded="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58
+                    c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96
+                    c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84
+                    c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33
+                    c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58
+                    C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61
+                    l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94
+                    l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54
+                    c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32
+                    c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z
+                    M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                </svg>
+            </button>
+            <div id="theme-panel" class="theme-panel" aria-hidden="true">
+                <label class="check-row" for="check-pantalla">
+                    <input type="checkbox" id="check-pantalla">
+                    <span>Pantalla completa</span>
+                </label>
+                <p class="theme-panel-title">Tema visual</p>
+                <div class="theme-options">
+                    <button class="theme-opt" data-theme="marca">
+                        <span class="theme-swatch marca-swatch"></span>SimulaCiencia
+                    </button>
+                    <button class="theme-opt active" data-theme="dark">
+                        <span class="theme-swatch dark-swatch"></span>Oscuro
+                    </button>
+                    <button class="theme-opt" data-theme="light">
+                        <span class="theme-swatch light-swatch"></span>Claro
+                    </button>
+                    <button class="theme-opt" data-theme="contrast">
+                        <span class="theme-swatch contrast-swatch"></span>Alto contraste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── FILA DE CONTEXTO: suelo o caso · frase · tiempo y reiniciar ── -->
+    <div class="barra-sus">
+        <span class="barra-sus-label solo-empujar">Suelo</span>
+        <div class="carril suelos solo-empujar" role="radiogroup" aria-label="Suelo">
+            <button type="button" class="carril-btn" data-suelo="ideal" role="radio" aria-checked="false"><span class="punto" style="--c:#8f86e8"></span>Sin rozamiento</button>
+            <button type="button" class="carril-btn" data-suelo="hielo" role="radio" aria-checked="false"><span class="punto" style="--c:#cfe8f7"></span>Hielo</button>
+            <button type="button" class="carril-btn" data-suelo="madera" role="radio" aria-checked="true"><span class="punto" style="--c:#d79a55"></span>Madera</button>
+            <button type="button" class="carril-btn" data-suelo="cemento" role="radio" aria-checked="false"><span class="punto" style="--c:#a9b2ba"></span>Cemento</button>
+        </div>
+        <span class="barra-sus-label solo-reaccion">Caso</span>
+        <div class="carril casos solo-reaccion" role="radiogroup" aria-label="Caso">
+            <button type="button" class="carril-btn" data-caso="dos" role="radio" aria-checked="true"><span class="punto" style="--c:#ffb36b"></span><span class="solo-ancho">Entre dos patinadores</span><span class="solo-movil">Entre dos</span></button>
+            <button type="button" class="carril-btn" data-caso="valla" role="radio" aria-checked="false"><span class="punto" style="--c:#f1c84b"></span>Contra la valla</button>
+        </div>
+        <p id="frase" class="sus-info"></p>
+        <div class="acciones-sim">
+            <div id="transporte" class="transporte-hueco"></div>
+            <button id="btn-reiniciar" type="button" class="boton-suelto" aria-keyshortcuts="R" title="Volver al principio (tecla R)" aria-label="Reiniciar"><span aria-hidden="true">↺</span><span class="solo-ancho"> Reiniciar</span></button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b" data-reenvia="btn-ayuda" aria-label="Cómo leer la escena">?</button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b boton-retos" data-reenvia="btn-retos" aria-label="Retos"><span aria-hidden="true">★</span></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <main class="simulation-panel">
+            <div id="escena" class="escena">
+                <div id="canvas-container"></div>
+                <!-- Mandos de «Empujar y frenar», en la franja de abajo de la tarjeta de la escena -->
+                <div id="mandos-empujar" class="mandos-lienzo mandos-fuerzas solo-empujar">
+                    <div class="bloque-fuerza">
+                        <div class="fila-slider"><label for="sl-fuerza">Tu fuerza sobre la caja</label><span class="valor-slider valor-fuerza" id="val-fuerza">0 N</span></div>
+                        <div class="pista"><input type="range" id="sl-fuerza" class="desde-cero" min="-300" max="300" step="1" value="0" aria-describedby="nota-fuerza"><span class="marca-cero" aria-hidden="true"></span></div>
+                        <div class="slider-bounds"><span>← 300 N</span><span>0</span><span>300 N →</span></div>
+                        <div class="fila-soltar">
+                            <button type="button" id="btn-soltar" class="boton-suelto" aria-keyshortcuts="S"><span aria-hidden="true">✋</span> Soltar</button>
+                            <span class="nota-mando solo-ancho" id="nota-fuerza">teclado: ← → fuerza · S soltar</span>
+                        </div>
+                    </div>
+                    <div class="bloque-masa">
+                        <div class="fila-slider"><label for="sl-masa">Masa de la caja</label><span class="valor-slider" id="val-masa">40 kg</span></div>
+                        <input type="range" id="sl-masa" min="10" max="100" step="5" value="40">
+                        <div class="slider-bounds"><span>10 kg</span><span>100 kg</span></div>
+                    </div>
+                    <div class="bloque-sw">
+                        <button type="button" id="sw-pn" class="interruptor" role="switch" aria-checked="false"><span class="pista-sw" aria-hidden="true"></span>Peso y normal</button>
+                        <button type="button" id="sw-estela" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Estela</button>
+                    </div>
+                </div>
+                <!-- Mandos de «Acción y reacción» -->
+                <div id="mandos-reaccion" class="mandos-lienzo mandos-fuerzas solo-reaccion">
+                    <div class="tres-sl">
+                        <div class="bloque-sl bloque-ma">
+                            <div class="fila-slider"><label for="sl-ma">Masa de A</label><span class="valor-slider valor-a" id="val-ma">40 kg</span></div>
+                            <input type="range" id="sl-ma" min="20" max="120" step="5" value="40">
+                            <div class="slider-bounds"><span>20 kg</span><span>120 kg</span></div>
+                        </div>
+                        <div class="bloque-sl bloque-mb">
+                            <div class="fila-slider"><label for="sl-mb">Masa de B</label><span class="valor-slider valor-b" id="val-mb">80 kg</span></div>
+                            <input type="range" id="sl-mb" min="20" max="120" step="5" value="80">
+                            <div class="slider-bounds"><span>20 kg</span><span>120 kg</span></div>
+                        </div>
+                        <div class="bloque-sl bloque-f">
+                            <div class="fila-slider"><label for="sl-empujon">Fuerza del empujón</label><span class="valor-slider" id="val-empujon">200 N</span></div>
+                            <input type="range" id="sl-empujon" min="50" max="400" step="10" value="200">
+                            <div class="slider-bounds"><span>50 N</span><span>400 N</span></div>
+                        </div>
+                    </div>
+                    <div class="fila-empujon">
+                        <button type="button" id="btn-empujon" class="boton-suelto boton-empujon" aria-keyshortcuts="E"><span aria-hidden="true">🤲</span> <span class="txt-empujon">¡Empujaos!</span></button>
+                        <button type="button" id="sw-pn2" class="interruptor" role="switch" aria-checked="false"><span class="pista-sw" aria-hidden="true"></span>Peso y normal</button>
+                        <button type="button" id="sw-estela2" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Estela</button>
+                        <span class="nota-mando solo-ancho">teclado: E empujar</span>
+                    </div>
+                </div>
+                <!-- Ampliar cada gráfica sobre la escena (y ✕ para volver; también Esc) -->
+                <button type="button" id="zoom-g1" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la gráfica de fuerzas" title="Ampliar">⤢</button>
+                <button type="button" id="zoom-g2" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la gráfica de velocidad" title="Ampliar">⤢</button>
+                <button type="button" id="zoom-cerrar" class="boton-zoom boton-zoom-cerrar" aria-label="Volver a la escena" title="Volver a la escena (Esc)" hidden>✕</button>
+            </div>
+            <div id="anuncio" class="sr-only" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <!-- ── CÓMO LEER LA ESCENA (?) ── -->
+    <div id="panel-ayuda" class="panel-flotante panel-ayuda" hidden>
+        <div class="panel-cab"><h2>Cómo leer la escena</h2><button type="button" class="boton-cerrar" data-cerrar="panel-ayuda" aria-label="Cerrar">✕</button></div>
+        <p data-i18n="ayuda-intro">El círculo amplía lo que pasa <strong>sobre la caja</strong> (o sobre cada patinador): cada flecha es una fuerza, a escala, con su valor. El eje x va hacia la derecha.</p>
+        <ul class="key-ideas">
+            <li data-i18n="ayuda-1"><strong>Flecha verde, arriba:</strong> la velocidad (m/s). No es una fuerza.</li>
+            <li data-i18n="ayuda-2"><strong>Flecha hueca, abajo:</strong> la resultante, la suma de todas las fuerzas. No es una fuerza más que empuja: dice hacia dónde cambia la velocidad.</li>
+            <li data-i18n="ayuda-3"><strong>Si la resultante va como la velocidad,</strong> la caja acelera; si va al revés, frena; si es cero, sigue igual: quieta o a velocidad constante.</li>
+            <li data-i18n="ayuda-4"><strong>Rozamiento estático:</strong> si empujas poco, la caja no se mueve porque el rozamiento iguala tu fuerza, hasta un máximo (μ<sub>e</sub> · N). Al deslizar, vale menos (μ<sub>d</sub> · N).</li>
+            <li data-i18n="ayuda-5"><strong>Peso y normal</strong> actúan los dos sobre la caja: valen lo mismo porque la caja no sube ni baja. No son acción y reacción: la pareja del peso es la fuerza con la que la caja atrae a la Tierra.</li>
+            <li data-i18n="ayuda-6"><strong>Acción y reacción</strong> son iguales y opuestas, pero cada una actúa sobre un cuerpo distinto (va del color de quien la hace): por eso no se anulan.</li>
+            <li data-i18n="ayuda-7"><strong>Estela:</strong> la caja cada 0,5 s. Si las cajas están igual de separadas, la velocidad es constante; si se juntan, frena.</li>
+        </ul>
+        <div class="card piensa">
+            <h3>Piensa y comprueba</h3>
+            <details><summary>Si sueltas la caja en el hielo, ¿se para? ¿Y en un suelo sin rozamiento?</summary><p>En el hielo frena muy poco a poco: el rozamiento es pequeño, pero no cero. En el suelo ideal no se para nunca: sin fuerzas, sigue a velocidad constante (primera ley).</p></details>
+            <details><summary>La caja avanza y frena: ¿hacia dónde apunta la resultante?</summary><p>Hacia atrás, al revés que la velocidad. La fuerza resultante no dice hacia dónde se mueve un cuerpo, sino hacia dónde cambia su velocidad.</p></details>
+            <details><summary>Si tú empujas la caja, ¿quién te empuja a ti hacia delante?</summary><p>El suelo. Tus pies empujan el suelo hacia atrás y el suelo empuja tus pies hacia delante (rozamiento estático). Prueba «Contra la valla»: sobre patines, sin ese agarre, quien empuja sale hacia atrás.</p></details>
+        </div>
+    </div>
+
+    <!-- ── RETOS (ocultos por defecto) ──────────────────── -->
+    <aside id="panel-retos" class="panel-retos" hidden aria-labelledby="titulo-retos">
+        <div class="panel-cab"><h2 id="titulo-retos">Retos <small id="retos-modo" class="retos-modo"></small></h2><button type="button" class="boton-cerrar" data-cerrar="panel-retos" aria-label="Cerrar">✕</button></div>
+        <ol id="lista-retos" class="lista-retos"></ol>
+        <p class="nota">Se guardan en este navegador, sin enviar nada a ningún sitio.</p>
+        <div class="retos-botones">
+            <button type="button" id="btn-borrar" class="boton-suelto boton-peligro">↺ Borrar lo conseguido</button>
+        </div>
+        <div id="confirmar-borrar" class="confirmar" hidden>
+            <p>¿Borrar los retos conseguidos en este navegador?</p>
+            <div class="retos-botones">
+                <button type="button" id="btn-borrar-si" class="boton-suelto boton-peligro">Sí, borrar</button>
+                <button type="button" id="btn-borrar-no" class="boton-suelto">Cancelar</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/escena-comun.js"></script>
+    <script src="js/arranque-comun.js"></script>
+    <script src="js/dibujo-comun.js"></script>
+    <script src="js/parametros.js"></script>
+    <script src="js/retos-comun.js"></script>
+    <script src="js/fisica.js"></script>
+    <script src="js/retos.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="js/escena.js"></script>
+</body>
+</html>
