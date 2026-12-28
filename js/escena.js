@@ -484,11 +484,15 @@ function grafica(x, y, w, h, o, G) {
         T(Rr + 4, B + (G ? 21 : 17), 't (s)', { fs: fsE, w: 700, a: 'end', c: THEME.paperInk, sys: true });
         T(L + 2, Tp - (G ? 10 : 8), o.ud, { fs: fsE, w: 600, c: THEME.paperInk, sys: true });
         // leyenda, a la derecha, en la fila de las unidades
-        let lx = Rr - (G ? 50 : mv ? 0 : 34); const yl = Tp - (G ? 14 : mv ? 32 : 12);
+        let lx = Rr - (G ? 50 : mv ? 0 : 34); let yl = Tp - (G ? 14 : mv ? 32 : 12);
+        // si con la letra a 15 px reales pisaría la unidad del eje, baja dentro de la gráfica, con borde de papel
+        const anchoLey = o.series.reduce((a, se) => a + anchoT(se.lab, { fs: fsL, w: 700, sys: true }) + 28, 0);
+        const dentro = !mv && lx - anchoLey < L + anchoT(o.ud, { fs: fsE, w: 600, sys: true }) + 10;
+        if (dentro) { lx = Rr - 4; yl = Tp + 12; }
         o.series.slice().reverse().forEach(se => {
             const ww = anchoT(se.lab, { fs: fsL, w: 700, sys: true }) + 28; lx -= ww;
             forma(`M${lx} ${yl}h18`, { s: se.c, sw: se.disc ? 2.4 : 4, dash: se.disc ? [5, 4] : null });
-            T(lx + 22, yl + fsL * 0.36, se.lab, { fs: fsL, w: 700, c: se.c, sys: true });
+            T(lx + 22, yl + fsL * 0.36, se.lab, { fs: fsL, w: 700, c: se.c, sys: true, ...(dentro ? { borde: THEME.paper, bw: 4 } : {}) });
         });
     });
     // tramos (empujas, frena, sigue sola) y curvas
@@ -825,3 +829,13 @@ function colocarSello() {
         ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { a.style[k] = ''; });
     }
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+const MANDOS_LADO = ['mandos-empujar', 'mandos-reaccion'];   // en el móvil girado, los mandos de debajo de la escena van a la columna izquierda
+window.VISTAS_APAISADO = [
+    { nombre: 'Experimento', x: 0, y: 0, w: 884, h: 540, mandos: MANDOS_LADO },
+    { nombre: 'Explicación', x: 888, y: 0, w: 442, h: 298, mandos: MANDOS_LADO },
+    { nombre: 'Gráficas', x: 888, y: 298, w: 442, h: 382, mandos: MANDOS_LADO },
+];

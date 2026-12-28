@@ -192,4 +192,8 @@ window.I18N_EU = {
     "pendiente": "egiteke",
     "0 N · soltada": "0 N · askatua",
     "conseguido": "lortua",
+  "Qué se ve": "Zer ikusten da",
+  "Experimento": "Esperimentua",
+  "Explicación": "Azalpena",
+  "Gráficas": "Grafikoak"
 };

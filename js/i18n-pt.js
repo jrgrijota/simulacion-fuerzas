@@ -192,5 +192,9 @@ window.I18N_PT = {
   "El triple de rápido: en «Acción y reacción», haz que A salga justo al triple de velocidad que B.": "O triplo da velocidade: em «Ação e reação», faça A sair exatamente com o triplo da velocidade de B.",
   "pendiente": "pendente",
   "0 N · soltada": "0 N · solta",
-  "conseguido": "conquistado"
+  "conseguido": "conquistado",
+  "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Explicación": "Explicação",
+  "Gráficas": "Gráficos"
 };
