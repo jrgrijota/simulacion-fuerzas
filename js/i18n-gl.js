@@ -99,7 +99,7 @@ window.I18N_GL = {
     "(hacia la izquierda)": "(cara á esquerda)",
     "La caja está quieta. Arrastra «Tu fuerza» (o pulsa → en el teclado) para empujarla y mira qué fuerzas actúan sobre ella.": "A caixa está quieta. Arrastra «A túa forza sobre a caixa» (ou preme → no teclado) para empurrala e mira que forzas actúan sobre ela.",
     "Empujas con {f} N, pero la caja no se mueve: el rozamiento estático iguala tu fuerza ({f} N). Puede llegar hasta {m} N.": "Empurras con {f} N, pero a caixa non se move: o rozamento estático iguala a túa forza ({f} N). Pode chegar ata {m} N.",
-    "El rozamiento la ha frenado hasta pararla en x = {x} m. Ahora, quieta y sin empujar, ninguna fuerza horizontal actúa sobre ella.": "O rozamento freouna ata paraa en x = {x} m. Agora, quieta e sen empurrar, ningunha forza horizontal actúa sobre ela.",
+    "El rozamiento la ha frenado hasta pararla en x = {x} m. Ahora, quieta y sin empujar, ninguna fuerza horizontal actúa sobre ella.": "O rozamento freouna ata parala en x = {x} m. Agora, quieta e sen empurrar, ningunha forza horizontal actúa sobre ela.",
     "La caja está quieta y nadie la empuja: ninguna fuerza horizontal actúa sobre ella.": "A caixa está quieta e ninguén a empurra: ningunha forza horizontal actúa sobre ela.",
     "Empujas con {f} N y el rozamiento frena con {r} N: se equilibran. La resultante es cero y la caja sigue a la misma velocidad.": "Empurras con {f} N e o rozamento frea con {r} N: equilíbranse. A resultante é cero e a caixa segue á mesma velocidade.",
     "Empujas con {f} N y el rozamiento frena con {r} N. Gana tu fuerza por {d} N: por eso la caja va cada vez más deprisa.": "Empurras con {f} N e o rozamento frea con {r} N. A túa forza gaña por {d} N: por iso a caixa vai cada vez máis axiña.",
