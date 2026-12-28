@@ -192,5 +192,8 @@ window.I18N_GL = {
     "pendiente": "pendente",
     "0 N · soltada": "0 N · soltada",
     "conseguido": "conseguido",
-  "Qué se ve": "Que se ve"
+  "Qué se ve": "Que se ve",
+  "Experimento": "Experimento",
+  "Explicación": "Explicación",
+  "Gráficas": "Gráficas"
 };

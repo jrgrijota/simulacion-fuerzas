@@ -193,5 +193,8 @@ window.I18N_PT = {
   "pendiente": "pendente",
   "0 N · soltada": "0 N · solta",
   "conseguido": "conquistado",
-  "Qué se ve": "O que se vê"
+  "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Explicación": "Explicação",
+  "Gráficas": "Gráficos"
 };

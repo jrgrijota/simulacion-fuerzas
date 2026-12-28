@@ -192,5 +192,8 @@ window.I18N_CA = {
     "pendiente": "pendent",
     "0 N · soltada": "0 N · deixada anar",
     "conseguido": "aconseguit",
-  "Qué se ve": "Què es veu"
+  "Qué se ve": "Què es veu",
+  "Experimento": "Experiment",
+  "Explicación": "Explicació",
+  "Gráficas": "Gràfiques"
 };
