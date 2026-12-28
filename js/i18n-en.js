@@ -192,4 +192,5 @@ window.I18N_EN = {
     "pendiente": "pending",
     "0 N · soltada": "0 N · released",
     "conseguido": "done",
+  "Qué se ve": "What you see"
 };

@@ -192,5 +192,6 @@ window.I18N_VA = {
   "El triple de rápido: en «Acción y reacción», haz que A salga justo al triple de velocidad que B.": "El triple de ràpid: a «Acció i reacció», fes que A sorte just al triple de velocitat que B.",
   "pendiente": "pendent",
   "0 N · soltada": "0 N · deixada anar",
-  "conseguido": "aconseguit"
+  "conseguido": "aconseguit",
+  "Qué se ve": "Què es veu"
 };
